@@ -1,186 +1,1063 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UstaBul & MaliyetHesap - Hizmet Platformu</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --secondary: #d97706;
-            --success: #16a34a;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #1e293b;
-        }
-        body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 10px; }
-        header { text-align: center; margin-bottom: 20px; }
-        .tabs { display: flex; gap: 10px; margin-bottom: 20px; justify-content: center; }
-        button { padding: 10px 15px; border: none; border-radius: 8px; background: #e2e8f0; cursor: pointer; font-weight: bold; }
-        button.active { background: var(--primary); color: white; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .card { background: var(--card); padding: 15px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 15px; }
-        label { display: block; margin-top: 10px; font-size: 0.9em; }
-        input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
-        .price-box { font-size: 1.2em; font-weight: bold; color: var(--primary); margin-top: 15px; text-align: center; }
-        .btn-full { width: 100%; background: var(--success); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 1em; cursor: pointer; margin-top: 15px; }
-        .free-badge { color: var(--success); font-weight: bold; }
-        .commission-badge { color: var(--secondary); font-weight: bold; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilirse Ustam Bilir — Geniş Hizmet, Üyelik, Teklif ve Kontrol Platformu</title>
+  <style>
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --purple: #7c3aed;
+      --warm: #d97706;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --soft-green: #dcfce7;
+      --soft-blue: #eff6ff;
+      --soft-amber: #fef3c7;
+      --soft-red: #fee2e2;
+      --soft-purple: #ede9fe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.16);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand span { color: #4ade80; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #14532d 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 { margin: 0 0 6px; font-size: 22px; }
+    .hero p { margin: 0 0 14px; color: #e2e8f0; font-size: 14px; }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .tab-btn.admin-btn.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-val { font-size: 22px; font-weight: 800; }
+    .stat-txt { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .field { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+
+    .estimate-box {
+      background: var(--soft-blue);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .estimate-total {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn-blue { background: var(--accent); }
+    .btn-blue:hover { background: var(--accent-dark); }
+    .btn-purple { background: var(--purple); }
+    .btn-danger { background: var(--danger); }
+    .btn-sm { width: auto; padding: 7px 11px; font-size: 12px; }
+    .btn-outline {
+      width: auto;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .msg.ok { display: block; background: var(--soft-green); color: #166534; }
+    .msg.err { display: block; background: var(--soft-red); color: #991b1b; }
+
+    .list-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fcfcfd;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .t-cat { background: var(--soft-blue); color: var(--accent-dark); }
+    .t-role { background: var(--soft-green); color: #166534; }
+    .t-open { background: var(--soft-amber); color: #92400e; }
+    .t-ver { background: var(--soft-purple); color: #5b21b6; }
+
+    .offer-list {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .offer-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
 </head>
 <body>
-
-<header>
-    <h2>UstaBul & MaliyetHesap</h2>
-</header>
-
-<div class="tabs">
-    <button class="active" onclick="switchTab('customer')">Hizmet Al (Müşteri)</button>
-    <button onclick="switchTab('contractor')">Usta Paneli</button>
-    <button onclick="switchTab('calc')">Teklif Hesapla</button>
-</div>
-
-<!-- Müşteri Ekranı -->
-<div id="customer" class="tab-content active">
-    <h3>Fiyat Hesapla ve Talep Oluştur</h3>
-    <div class="card">
-        <label>İş Kategorisi:</label>
-        <select id="catSelect" onchange="calculateCost()">
-            <option value="alcisiva">Alçı Sıva</option>
-            <option value="satenboya">Saten Alçı + Boya</option>
-            <option value="sadeceboya">Sadece İç Cephe Boya</option>
-        </select>
-
-        <label>Alan (m²):</label>
-        <input type="number" id="areaInput" value="100" oninput="calculateCost()">
-
-        <div class="price-box">Tahmini Tutar: <span id="estimatedPrice">0</span> ₺</div>
-
-        <label>Adınız Soyadınız:</label>
-        <input type="text" id="custName" placeholder="Ahmet Yılmaz">
-        <label>Telefon Numaranız:</label>
-        <input type="tel" id="custPhone" placeholder="05xx xxx xx xx">
-        <label>Konum (İlçe/Mahalle):</label>
-        <input type="text" id="custLocation" placeholder="Balıkesir / Merkez">
-
-        <button class="btn-full" onclick="submitRequest()">Ücretsiz Talep Oluştur</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Bilirse <span>Ustam Bilir</span></div>
+      <div class="top-actions">
+        <span class="user-chip" id="topUserChip">Üye Girişi Yapılmadı</span>
+        <button class="btn btn-sm btn-blue" onclick="openSection('auth')">Üye Ol / Giriş</button>
+        <button class="btn btn-sm btn-purple" onclick="openSection('admin')">Yönetici</button>
+        <button class="btn btn-sm btn-outline" id="topLogoutBtn" style="display:none;" onclick="logoutUser()">Çıkış</button>
+      </div>
     </div>
-</div>
+  </header>
 
-<!-- Usta Ekranı -->
-<div id="contractor" class="tab-content">
-    <h3>Açık Müşteri Talepleri</h3>
-    <div id="jobsList"></div>
-</div>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Tüm Hizmet Kategorileri, Üyelik Sistemi ve Kontrol Merkezi</h1>
+      <p>Temizlik, tadilat, nakliyat, tamir, özel ders, etkinlik, kişisel bakım ve dijital hizmetlerde talep aç, üye ol veya teklif ver.</p>
+      <div class="cat-bar" id="categoryBar"></div>
+    </section>
 
-<!-- Usta Maliyet Hesapla Ekranı -->
-<div id="calc" class="tab-content">
-    <h3>Usta Sahada Teklif Hesaplayıcı</h3>
-    <div class="card">
-        <label>Malzeme Gideri (TL):</label>
-        <input type="number" id="matCost" value="0" oninput="calcContractor()">
-        <label>İşçilik Gideri (TL):</label>
-        <input type="number" id="labCost" value="0" oninput="calcContractor()">
-        <label>Ek Masraflar (Nakliye vb.):</label>
-        <input type="number" id="extraCost" value="0" oninput="calcContractor()">
-        
-        <div class="price-box">Müşteri Toplam Fiyatı: <span id="totalClientPrice">0</span> ₺</div>
-        <button class="btn-full" onclick="copyWhatsApp()">WhatsApp Teklif Metni Kopyala</button>
+    <div class="nav-row" id="mainTabs">
+      <button class="tab-btn active" data-sec="request" onclick="openSection('request')">1. Hizmet Talebi &amp; Fiyat</button>
+      <button class="tab-btn" data-sec="pro" onclick="openSection('pro')">2. Uzman / Usta Teklif (<span id="countRequestsTab">0</span>)</button>
+      <button class="tab-btn" data-sec="auth" onclick="openSection('auth')">3. Üyelik &amp; Giriş (<span id="countMembersTab">0</span>)</button>
+      <button class="tab-btn admin-btn" data-sec="admin" onclick="openSection('admin')">4. Yönetici Kontrol Paneli</button>
     </div>
-</div>
 
-<script>
-    let jobs = [
-        { id: 1, name: "Mehmet Bey", service: "Alçı Sıva", price: 12000, phone: "0532...", location: "Altıeylül", freeUsed: false }
-    ];
-    let contractorStats = { jobsTaken: 0 };
+    <!-- 1. HİZMET TALEBİ VE TAHMİNİ FİYAT -->
+    <section id="sec-request" class="section-view active">
+      <div class="card">
+        <h2 style="margin-top:0;">Hizmet Talebi Oluştur</h2>
+        <form id="requestForm" onsubmit="submitRequest(event)">
+          <div class="grid-2">
+            <div class="field">
+              <label for="catSelect">Ana Kategori</label>
+              <select id="catSelect" onchange="handleCatChange()"></select>
+            </div>
+            <div class="field">
+              <label for="subServiceSelect">Alt Hizmet</label>
+              <select id="subServiceSelect" onchange="calcEstimate()"></select>
+            </div>
+          </div>
 
-    function switchTab(tabId) {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        event.currentTarget.classList.add('active');
-        if(tabId === 'contractor') renderJobs();
+          <div class="grid-2">
+            <div class="field">
+              <label for="qtyField" id="qtyLabel">Miktar</label>
+              <input id="qtyField" type="number" min="1" step="1" value="1" oninput="calcEstimate()" required />
+            </div>
+            <div class="field">
+              <label for="reqLocation">İl / İlçe / Mahalle</label>
+              <input id="reqLocation" type="text" required placeholder="Örn: Balıkesir / Altıeylül" />
+            </div>
+          </div>
+
+          <div class="estimate-box">
+            <div>
+              <div class="muted" id="unitRateInfo">Birim fiyat bilgisi</div>
+              <div class="estimate-total" id="estimateOutput">Tahmini Tutar: 0 ₺</div>
+            </div>
+            <div class="muted">Uzmanlar bu tahmini tutara göre teklif sunar.</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="reqClientName">Adınız Soyadınız</label>
+              <input id="reqClientName" type="text" required placeholder="Adınız Soyadınız" />
+            </div>
+            <div class="field">
+              <label for="reqClientPhone">Telefon Numaranız</label>
+              <input id="reqClientPhone" type="tel" required placeholder="Örn: 0542 000 00 00" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reqDetails">İş Detayı ve Tercih Edilen Zaman</label>
+            <textarea id="reqDetails" placeholder="Hizmete dair detayları, oda/kat/saat bilgisini veya uygun günleri yazın..."></textarea>
+          </div>
+
+          <button class="btn" type="submit">Talebi Yayınla ve Teklif Al</button>
+        </form>
+        <div id="requestMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- 2. UZMAN / USTA TEKLİF EKRANI -->
+    <section id="sec-pro" class="section-view">
+      <div class="card">
+        <h2 style="margin-top:0;">Açık Hizmet Talepleri &amp; Teklif Ver</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="filterCat">Kategori Filtresi</label>
+            <select id="filterCat" onchange="renderProBoard()"></select>
+          </div>
+          <div class="field">
+            <label for="filterArea">Şehir / İlçe Filtresi</label>
+            <input id="filterArea" type="text" oninput="renderProBoard()" placeholder="Şehir veya ilçe yazın" />
+          </div>
+        </div>
+        <div id="proBoardList"></div>
+      </div>
+    </section>
+
+    <!-- 3. ÜYELİK, GİRİŞ VE KAYITLI ÜYELER GÖRÜNÜMÜ -->
+    <section id="sec-auth" class="section-view">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-top:0;">Yeni Üye Kaydı</h2>
+          <form id="regForm" onsubmit="registerMember(event)">
+            <div class="field">
+              <label for="rName">Ad Soyad / Firma Adı</label>
+              <input id="rName" type="text" required placeholder="Ad Soyad" />
+            </div>
+            <div class="field">
+              <label for="rPhone">Telefon Numarası</label>
+              <input id="rPhone" type="tel" required placeholder="05XX XXX XX XX" />
+            </div>
+            <div class="field">
+              <label for="rRole">Üyelik Tipi</label>
+              <select id="rRole">
+                <option value="Müşteri (Hizmet Alan)">Müşteri (Hizmet Alan)</option>
+                <option value="Uzman / Usta (Hizmet Veren)">Uzman / Usta (Hizmet Veren)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rField">Hizmet Alanı / Uzmanlık</label>
+              <input id="rField" type="text" required placeholder="Örn: Temizlik, Nakliyat, Boya, Özel Ders" />
+            </div>
+            <div class="field">
+              <label for="rCity">Şehir / İlçe</label>
+              <input id="rCity" type="text" required placeholder="Örn: Balıkesir" />
+            </div>
+            <div class="field">
+              <label for="rPass">Şifre</label>
+              <input id="rPass" type="password" required minlength="4" placeholder="En az 4 karakter" />
+            </div>
+            <button class="btn" type="submit">Üyeliği Tamamla</button>
+          </form>
+          <div id="regMsg" class="msg"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;">Üye Girişi</h2>
+          <form id="loginForm" onsubmit="loginMember(event)">
+            <div class="field">
+              <label for="lPhone">Telefon Numarası</label>
+              <input id="lPhone" type="tel" required placeholder="Kayıtlı telefon numaranız" />
+            </div>
+            <div class="field">
+              <label for="lPass">Şifre</label>
+              <input id="lPass" type="password" required placeholder="Şifreniz" />
+            </div>
+            <button class="btn btn-blue" type="submit">Giriş Yap</button>
+          </form>
+          <div id="loginMsg" class="msg"></div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+          <div class="muted" style="margin-bottom:8px;">Hızlı test için farklı kategorilerden örnek üye ve talepler yükle:</div>
+          <button class="btn btn-outline" onclick="loadSampleRecords()">Örnek Üye ve Talepleri Yükle</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;">Kayıtlı Üyeler Listesi</h2>
+        <div id="publicMembersList"></div>
+      </div>
+    </section>
+
+    <!-- 4. YÖNETİCİ KONTROL PANELİ -->
+    <section id="sec-admin" class="section-view">
+      <div class="card" id="adminGateCard">
+        <h2 style="margin-top:0;">Yönetici Kontrol Paneli Girişi</h2>
+        <p class="muted">Tüm üyeleri, talepleri ve teklifleri yönetmek için yönetici şifresini gir.</p>
+        <form onsubmit="unlockAdmin(event)" class="grid-2" style="align-items:end;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="adminKeyInput">Yönetici Şifresi</label>
+            <input id="adminKeyInput" type="password" required placeholder="Yönetici şifresini girin" />
+          </div>
+          <button class="btn btn-purple" type="submit">Yönetici Panelini Aç</button>
+        </form>
+        <div id="adminMsg" class="msg"></div>
+      </div>
+
+      <div id="adminPanelBody" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <h2 style="margin:0;">Yönetici Kontrol Merkezi</h2>
+            <div class="btn-group" style="margin-top:0;">
+              <button class="btn btn-sm btn-outline" onclick="lockAdminPanel()">Paneli Kilitle</button>
+              <button class="btn btn-sm btn-danger" onclick="wipeAllData()">Tüm Verileri Sıfırla</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-val" id="stMembers">0</div>
+              <div class="stat-txt">Toplam Üye</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="stVerified">0</div>
+              <div class="stat-txt">Onaylı Üye</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="stReqs">0</div>
+              <div class="stat-txt">Toplam Talep</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="stOffers">0</div>
+              <div class="stat-txt">Toplam Teklif</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;">Üye Yönetimi</h2>
+          <div id="adminMembersBox"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;">Talep ve Teklif Yönetimi</h2>
+          <div id="adminRequestsBox"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ADMIN_SECRET = "admin123";
+
+    const SERVICE_CATALOG = {
+      "Temizlik": [
+        { name: "Ev Temizliği", unit: "Oda", rate: 1200, qty: 3 },
+        { name: "İnşaat / Tadilat Sonrası Temizlik", unit: "m²", rate: 55, qty: 80 },
+        { name: "Koltuk & Halı Yıkama", unit: "Takım / Adet", rate: 950, qty: 2 },
+        { name: "Cam Temizliği", unit: "Pencere", rate: 150, qty: 6 },
+        { name: "Ofis / İş Yeri Temizliği", unit: "m²", rate: 45, qty: 100 }
+      ],
+      "Tadilat & İnşaat": [
+        { name: "Boya Badana", unit: "m²", rate: 110, qty: 100 },
+        { name: "Alçı Sıva", unit: "m²", rate: 100, qty: 100 },
+        { name: "Fayans & Seramik Döşeme", unit: "m²", rate: 240, qty: 25 },
+        { name: "Mantolama / Isı Yalıtımı", unit: "m²", rate: 650, qty: 80 },
+        { name: "Mutfak / Banyo Yenileme", unit: "Paket", rate: 25000, qty: 1 },
+        { name: "Parke / Laminat Döşeme", unit: "m²", rate: 160, qty: 60 }
+      ],
+      "Nakliyat & Taşıma": [
+        { name: "Evden Eve Nakliyat", unit: "Oda", rate: 4500, qty: 3 },
+        { name: "Parça Eşya Taşıma", unit: "Parça", rate: 1400, qty: 3 },
+        { name: "Şehirler Arası Nakliyat", unit: "Oda", rate: 7500, qty: 3 },
+        { name: "Eşya Depolama", unit: "Ay", rate: 3200, qty: 1 },
+        { name: "Ofis Taşıma", unit: "Bölüm", rate: 5000, qty: 2 }
+      ],
+      "Tamir & Usta İşleri": [
+        { name: "Su Tesisatı Tamir / Montaj", unit: "Nokta", rate: 1100, qty: 1 },
+        { name: "Elektrik Tesisatı & Pano", unit: "Nokta", rate: 1000, qty: 1 },
+        { name: "Klima Montaj & Bakım", unit: "Cihaz", rate: 1750, qty: 1 },
+        { name: "Kombi Bakım & Tamir", unit: "Cihaz", rate: 1300, qty: 1 },
+        { name: "Mobilya Kurulum & Marangoz", unit: "Ürün", rate: 850, qty: 2 },
+        { name: "Kapı / Pencere / Kilit Tamiri", unit: "Adet", rate: 750, qty: 2 }
+      ],
+      "Özel Ders & Eğitim": [
+        { name: "Matematik Özel Ders", unit: "Saat", rate: 750, qty: 4 },
+        { name: "İngilizce Özel Ders", unit: "Saat", rate: 700, qty: 4 },
+        { name: "Fen / Fizik / Kimya Dersleri", unit: "Saat", rate: 750, qty: 4 },
+        { name: "Direksiyon Özel Ders", unit: "Saat", rate: 900, qty: 4 },
+        { name: "Müzik / Enstrüman Dersi", unit: "Saat", rate: 650, qty: 4 }
+      ],
+      "Etkinlik & Organizasyon": [
+        { name: "Fotoğraf & Video Çekimi", unit: "Saat", rate: 2200, qty: 3 },
+        { name: "Doğum Günü / Davet Organizasyon", unit: "Paket", rate: 4000, qty: 1 },
+        { name: "Catering / İkram Hizmeti", unit: "Kişi", rate: 350, qty: 25 },
+        { name: "DJ & Ses Sistemi", unit: "Etkinlik", rate: 5500, qty: 1 }
+      ],
+      "Kişisel & Evcil Hayvan": [
+        { name: "Evde Saç / Makyaj Hizmeti", unit: "Kişi", rate: 1500, qty: 1 },
+        { name: "Evcil Hayvan Bakımı / Gezdirme", unit: "Gün", rate: 650, qty: 3 },
+        { name: "Evde Bakım / Refakat Desteği", unit: "Gün", rate: 1200, qty: 2 }
+      ],
+      "Dijital & Kurumsal": [
+        { name: "Web Sitesi / Arayüz Tasarım", unit: "Proje", rate: 8500, qty: 1 },
+        { name: "Sosyal Medya İçerik Yönetimi", unit: "Ay", rate: 5000, qty: 1 },
+        { name: "Kurumsal Danışmanlık / Destek", unit: "Saat", rate: 1500, qty: 2 }
+      ]
+    };
+
+    const STORE = {
+      members: "bub_members_v4",
+      requests: "bub_requests_v4",
+      currentUser: "bub_user_v4",
+      adminLogged: "bub_admin_v4"
+    };
+
+    function getArr(key) {
+      try { return JSON.parse(localStorage.getItem(key)) || []; }
+      catch { return []; }
     }
 
-    function calculateCost() {
-        const cat = document.getElementById('catSelect').value;
-        const area = document.getElementById('areaInput').value;
-        let rate = 100;
-        if(cat === 'satenboya') rate = 150;
-        if(cat === 'sadeceboya') rate = 80;
-        document.getElementById('estimatedPrice').innerText = area * rate;
+    function saveArr(key, data) {
+      localStorage.setItem(key, JSON.stringify(data));
     }
 
-    function submitRequest() {
-        const name = document.getElementById('custName').value;
-        const phone = document.getElementById('custPhone').value;
-        const loc = document.getElementById('custLocation').value;
-        const service = document.getElementById('catSelect').options[document.getElementById('catSelect').selectedIndex].text;
-        const price = document.getElementById('estimatedPrice').innerText;
-
-        if(!name || !phone) { alert("Lütfen ad ve telefon giriniz."); return; }
-
-        jobs.push({ id: Date.now(), name, service, price: parseInt(price), phone, location: loc, freeUsed: false });
-        alert("Talebiniz başarıyla oluşturuldu!");
-        renderJobs();
+    function onlyDigits(val) {
+      return String(val || "").replace(/\D/g, "");
     }
 
-    function renderJobs() {
-        const container = document.getElementById('jobsList');
-        container.innerHTML = '';
-        if(jobs.length === 0) container.innerHTML = '<p>Henüz açık talep yok.</p>';
-        
-        jobs.forEach(job => {
-            const isFirst = contractorStats.jobsTaken === 0 && !job.freeUsed;
-            const costText = isFirst ? '<span class="free-badge">ÜCRETSİZ (1. İş Hakkı)</span>' : '<span class="commission-badge">100 ₺ Komisyon</span>';
-            
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.innerHTML = `
-                <h4>${job.service} - ${job.price} ₺</h4>
-                <p>Müşteri: ${job.name} (${job.location})</p>
-                <p>Maliyet Durumu: ${costText}</p>
-                <button onclick="acceptJob(${job.id})">İşi Al ve İletişime Geç</button>
-            `;
-            container.appendChild(card);
-        });
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function acceptJob(jobId) {
-        const job = jobs.find(j => j.id === jobId);
-        const isFirst = contractorStats.jobsTaken === 0 && !job.freeUsed;
-        
-        if(isFirst) {
-            contractorStats.jobsTaken++;
-            job.freeUsed = true;
-            alert("Tebrikler! İlk eşleşmeniz ücretsiz. Müşteri Telefonu: " + job.phone);
-        } else {
-            const confirmPay = confirm("Bu eşleşme için 100 ₺ komisyon tahsil edilecektir. Onaylıyor musunuz?");
-            if(confirmPay) {
-                contractorStats.jobsTaken++;
-                alert("Ödeme onaylandı! Müşteri Telefonu: " + job.phone);
-            }
+    function notify(id, text, isOk) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.textContent = text;
+      box.className = "msg " + (isOk ? "ok" : "err");
+    }
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(STORE.adminLogged) === "true";
+    }
+
+    function openSection(secName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sec === secName);
+      });
+      document.querySelectorAll(".section-view").forEach(sec => {
+        sec.classList.toggle("active", sec.id === "sec-" + secName);
+      });
+      if (secName === "admin") syncAdminPanel();
+      renderEverything();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function initCatalog() {
+      const cats = Object.keys(SERVICE_CATALOG);
+      const catSel = document.getElementById("catSelect");
+      const filterSel = document.getElementById("filterCat");
+      const bar = document.getElementById("categoryBar");
+
+      catSel.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      filterSel.innerHTML = `<option value="">Tüm Kategoriler</option>` + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      bar.innerHTML = cats.map((c, idx) =>
+        `<button type="button" class="cat-btn ${idx === 0 ? "active" : ""}" data-cat="${escapeHtml(c)}" onclick="pickCategory('${escapeHtml(c)}')">${escapeHtml(c)}</button>`
+      ).join("");
+
+      handleCatChange();
+    }
+
+    function pickCategory(catName) {
+      document.getElementById("catSelect").value = catName;
+      document.querySelectorAll("#categoryBar .cat-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === catName);
+      });
+      handleCatChange();
+      openSection("request");
+    }
+
+    function handleCatChange() {
+      const catName = document.getElementById("catSelect").value;
+      document.querySelectorAll("#categoryBar .cat-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === catName);
+      });
+
+      const items = SERVICE_CATALOG[catName] || [];
+      const subSel = document.getElementById("subServiceSelect");
+      subSel.innerHTML = items.map((item, idx) => `<option value="${idx}">${escapeHtml(item.name)}</option>`).join("");
+      if (items[0]) {
+        document.getElementById("qtyField").value = items[0].qty;
+      }
+      calcEstimate();
+    }
+
+    function currentSubService() {
+      const catName = document.getElementById("catSelect").value;
+      const idx = Number(document.getElementById("subServiceSelect").value || 0);
+      return SERVICE_CATALOG[catName]?.[idx] || { name: "Hizmet", unit: "Adet", rate: 1000, qty: 1 };
+    }
+
+    function calcEstimate() {
+      const srv = currentSubService();
+      const qty = Math.max(1, Number(document.getElementById("qtyField").value || 1));
+      const total = qty * srv.rate;
+
+      document.getElementById("qtyLabel").textContent = `Miktar (${srv.unit})`;
+      document.getElementById("unitRateInfo").textContent = `Birim Ücret: ${srv.rate.toLocaleString("tr-TR")} ₺ / ${srv.unit}`;
+      document.getElementById("estimateOutput").textContent = `Tahmini Tutar: ${total.toLocaleString("tr-TR")} ₺`;
+    }
+
+    function submitRequest(e) {
+      e.preventDefault();
+      const cat = document.getElementById("catSelect").value;
+      const srv = currentSubService();
+      const qty = Math.max(1, Number(document.getElementById("qtyField").value || 1));
+      const location = document.getElementById("reqLocation").value.trim();
+      const name = document.getElementById("reqClientName").value.trim();
+      const phone = document.getElementById("reqClientPhone").value.trim();
+      const details = document.getElementById("reqDetails").value.trim();
+
+      if (onlyDigits(phone).length < 10) {
+        notify("requestMsg", "Lütfen geçerli bir telefon numarası girin.", false);
+        return;
+      }
+
+      const reqs = getArr(STORE.requests);
+      const created = {
+        id: "TALEP-" + Date.now().toString().slice(-5),
+        cat,
+        service: srv.name,
+        unit: srv.unit,
+        qty,
+        estimate: qty * srv.rate,
+        location,
+        name,
+        phone,
+        details,
+        status: "Teklif Bekleniyor",
+        date: new Date().toLocaleString("tr-TR"),
+        offers: []
+      };
+
+      reqs.unshift(created);
+      saveArr(STORE.requests, reqs);
+      document.getElementById("reqDetails").value = "";
+      notify("requestMsg", `${created.id} numaralı talebiniz oluşturuldu ve uzman ekranına eklendi.`, true);
+      renderEverything();
+    }
+
+    function sendOffer(reqId, formEl) {
+      const expertName = formEl.expertName.value.trim();
+      const price = Number(formEl.offerAmount.value);
+      const duration = formEl.offerDuration.value.trim();
+      const note = formEl.offerNote.value.trim();
+
+      if (!expertName || !price || price <= 0) return;
+
+      const reqs = getArr(STORE.requests);
+      const target = reqs.find(r => r.id === reqId);
+      if (!target) return;
+
+      target.offers.push({
+        expertName,
+        price,
+        duration: duration || "Belirtilmedi",
+        note,
+        date: new Date().toLocaleString("tr-TR")
+      });
+      target.status = `${target.offers.length} Teklif Geldi`;
+      saveArr(STORE.requests, reqs);
+      renderEverything();
+    }
+
+    function registerMember(e) {
+      e.preventDefault();
+      const name = document.getElementById("rName").value.trim();
+      const phone = document.getElementById("rPhone").value.trim();
+      const role = document.getElementById("rRole").value;
+      const field = document.getElementById("rField").value.trim();
+      const city = document.getElementById("rCity").value.trim();
+      const pass = document.getElementById("rPass").value;
+
+      const digits = onlyDigits(phone);
+      if (digits.length < 10) {
+        notify("regMsg", "Lütfen geçerli bir telefon numarası girin.", false);
+        return;
+      }
+
+      const members = getArr(STORE.members);
+      if (members.some(m => onlyDigits(m.phone) === digits)) {
+        notify("regMsg", "Bu telefon numarası ile kayıtlı bir üye zaten bulunuyor.", false);
+        return;
+      }
+
+      const memberObj = {
+        id: Date.now(),
+        name,
+        phone,
+        role,
+        field,
+        city,
+        pass,
+        verified: false,
+        date: new Date().toLocaleString("tr-TR")
+      };
+
+      members.unshift(memberObj);
+      saveArr(STORE.members, members);
+      localStorage.setItem(STORE.currentUser, JSON.stringify(memberObj));
+      document.getElementById("regForm").reset();
+      notify("regMsg", "Üyeliğiniz oluşturuldu ve giriş yapıldı.", true);
+      updateUserHeader();
+      renderEverything();
+    }
+
+    function loginMember(e) {
+      e.preventDefault();
+      const digits = onlyDigits(document.getElementById("lPhone").value.trim());
+      const pass = document.getElementById("lPass").value;
+      const found = getArr(STORE.members).find(m => onlyDigits(m.phone) === digits && m.pass === pass);
+
+      if (!found) {
+        notify("loginMsg", "Telefon numarası veya şifre hatalı.", false);
+        return;
+      }
+
+      localStorage.setItem(STORE.currentUser, JSON.stringify(found));
+      notify("loginMsg", `Giriş başarılı: ${found.name}`, true);
+      updateUserHeader();
+      renderEverything();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(STORE.currentUser);
+      updateUserHeader();
+      renderEverything();
+    }
+
+    function updateUserHeader() {
+      const chip = document.getElementById("topUserChip");
+      const logoutBtn = document.getElementById("topLogoutBtn");
+      try {
+        const u = JSON.parse(localStorage.getItem(STORE.currentUser));
+        if (u && u.name) {
+          chip.textContent = `${u.name} (${u.role.split(" ")[0]})`;
+          logoutBtn.style.display = "inline-block";
+          return;
         }
-        renderJobs();
+      } catch {}
+      chip.textContent = "Üye Girişi Yapılmadı";
+      logoutBtn.style.display = "none";
     }
 
-    function calcContractor() {
-        const mat = parseFloat(document.getElementById('matCost').value) || 0;
-        const lab = parseFloat(document.getElementById('labCost').value) || 0;
-        const extra = parseFloat(document.getElementById('extraCost').value) || 0;
-        document.getElementById('totalClientPrice').innerText = mat + lab + extra;
+    function unlockAdmin(e) {
+      e.preventDefault();
+      const val = document.getElementById("adminKeyInput").value;
+      if (val !== ADMIN_SECRET) {
+        notify("adminMsg", "Yönetici şifresi hatalı.", false);
+        return;
+      }
+      sessionStorage.setItem(STORE.adminLogged, "true");
+      document.getElementById("adminKeyInput").value = "";
+      syncAdminPanel();
     }
 
-    function copyWhatsApp() {
-        const total = document.getElementById('totalClientPrice').innerText;
-        const text = `Merhaba, talep ettiğiniz iş için toplam fiyatımız: ${total} ₺. Detayları görüşmek üzere arayabilirsiniz.`;
-        navigator.clipboard.writeText(text);
-        alert("WhatsApp teklif metni kopyalandı!");
+    function lockAdminPanel() {
+      sessionStorage.removeItem(STORE.adminLogged);
+      syncAdminPanel();
     }
 
-    calculateCost();
-</script>
+    function syncAdminPanel() {
+      const active = isAdminUnlocked();
+      document.getElementById("adminGateCard").style.display = active ? "none" : "block";
+      document.getElementById("adminPanelBody").style.display = active ? "block" : "none";
+      if (active) renderAdminBoard();
+    }
+
+    function toggleVerify(id) {
+      if (!isAdminUnlocked()) return;
+      const members = getArr(STORE.members);
+      const item = members.find(m => m.id === id);
+      if (item) item.verified = !item.verified;
+      saveArr(STORE.members, members);
+      renderEverything();
+    }
+
+    function removeMember(id) {
+      if (!isAdminUnlocked()) return;
+      saveArr(STORE.members, getArr(STORE.members).filter(m => m.id !== id));
+      renderEverything();
+    }
+
+    function changeReqStatus(id, status) {
+      if (!isAdminUnlocked()) return;
+      const reqs = getArr(STORE.requests);
+      const item = reqs.find(r => r.id === id);
+      if (item) item.status = status;
+      saveArr(STORE.requests, reqs);
+      renderEverything();
+    }
+
+    function removeRequest(id) {
+      if (!isAdminUnlocked()) return;
+      saveArr(STORE.requests, getArr(STORE.requests).filter(r => r.id !== id));
+      renderEverything();
+    }
+
+    function wipeAllData() {
+      if (!isAdminUnlocked()) return;
+      if (!confirm("Tüm üyeler, talepler ve teklifler silinecek. Onaylıyor musun?")) return;
+      localStorage.removeItem(STORE.members);
+      localStorage.removeItem(STORE.requests);
+      localStorage.removeItem(STORE.currentUser);
+      updateUserHeader();
+      renderEverything();
+    }
+
+    function renderEverything() {
+      const members = getArr(STORE.members);
+      const reqs = getArr(STORE.requests);
+
+      document.getElementById("countRequestsTab").textContent = reqs.length;
+      document.getElementById("countMembersTab").textContent = members.length;
+
+      document.getElementById("publicMembersList").innerHTML = members.length ? members.map(m => `
+        <div class="list-card">
+          <span class="tag t-role">${escapeHtml(m.role)}</span>
+          ${m.verified ? `<span class="tag t-ver">Onaylı Üye</span>` : ""}
+          <strong>${escapeHtml(m.name)}</strong> · ${escapeHtml(m.phone)}
+          <div class="muted">Alan: ${escapeHtml(m.field)} · Şehir: ${escapeHtml(m.city)} · Kayıt: ${escapeHtml(m.date)}</div>
+        </div>
+      `).join("") : `<p class="muted">Henüz kayıtlı üye görünmüyor. Yukarıdaki formdan üye ekleyebilir veya örnek verileri yükleyebilirsin.</p>`;
+
+      const catF = document.getElementById("filterCat").value;
+      const areaF = document.getElementById("filterArea").value.trim().toLowerCase();
+
+      let activeUser = null;
+      try { activeUser = JSON.parse(localStorage.getItem(STORE.currentUser)); } catch {}
+
+      const filteredReqs = reqs.filter(r => {
+        const okCat = !catF || r.cat === catF;
+        const okArea = !areaF || r.location.toLowerCase().includes(areaF);
+        return okCat && okArea;
+      });
+
+      document.getElementById("proBoardList").innerHTML = filteredReqs.length ? filteredReqs.map(r => `
+        <div class="list-card">
+          <span class="tag t-cat">${escapeHtml(r.cat)}</span>
+          <span class="tag t-open">${escapeHtml(r.status)}</span>
+          <div style="font-size:16px;font-weight:800;">${escapeHtml(r.service)} (${r.qty} ${escapeHtml(r.unit)}) — Tahmini ${Number(r.estimate).toLocaleString("tr-TR")} ₺</div>
+          <div class="muted">${escapeHtml(r.id)} · ${escapeHtml(r.location)} · Müşteri: ${escapeHtml(r.name)} (${escapeHtml(r.phone)})</div>
+          ${r.details ? `<div style="margin-top:6px;font-size:14px;">"${escapeHtml(r.details)}"</div>` : ""}
+
+          <div class="offer-list">
+            <strong style="font-size:13px;">Teklifler (${r.offers.length})</strong>
+            ${r.offers.length ? r.offers.map(o => `
+              <div class="offer-item">
+                <strong>${escapeHtml(o.expertName)}</strong> · <strong>${Number(o.price).toLocaleString("tr-TR")} ₺</strong> · Süre: ${escapeHtml(o.duration)}
+                ${o.note ? `<div class="muted">${escapeHtml(o.note)}</div>` : ""}
+              </div>
+            `).join("") : `<div class="muted" style="margin:4px 0 8px;">Henüz teklif verilmedi.</div>`}
+
+            <form onsubmit="event.preventDefault(); sendOffer('${escapeHtml(r.id)}', this);" class="grid-2" style="margin-top:8px;">
+              <input name="expertName" type="text" required placeholder="Uzman / Usta Adı" value="${escapeHtml(activeUser?.name || "")}" />
+              <input name="offerAmount" type="number" min="1" required placeholder="Teklif Tutarı (₺)" />
+              <input name="offerDuration" type="text" placeholder="Tahmini Süre (Örn: 1 gün)" />
+              <input name="offerNote" type="text" placeholder="Kısa teklif notu" />
+              <button class="btn btn-sm btn-blue" type="submit">Teklif Gönder</button>
+            </form>
+          </div>
+        </div>
+      `).join("") : `<p class="muted">Seçili filtreye uygun açık talep bulunamadı.</p>`;
+
+      if (isAdminUnlocked()) renderAdminBoard();
+    }
+
+    function renderAdminBoard() {
+      const members = getArr(STORE.members);
+      const reqs = getArr(STORE.requests);
+      const totalOffers = reqs.reduce((sum, r) => sum + (r.offers?.length || 0), 0);
+
+      document.getElementById("stMembers").textContent = members.length;
+      document.getElementById("stVerified").textContent = members.filter(m => m.verified).length;
+      document.getElementById("stReqs").textContent = reqs.length;
+      document.getElementById("stOffers").textContent = totalOffers;
+
+      document.getElementById("adminMembersBox").innerHTML = members.length ? members.map(m => `
+        <div class="list-card">
+          <span class="tag t-role">${escapeHtml(m.role)}</span>
+          <span class="tag ${m.verified ? "t-ver" : "t-open"}">${m.verified ? "Onaylı" : "Onay Bekliyor"}</span>
+          <strong>${escapeHtml(m.name)}</strong> · ${escapeHtml(m.phone)} · <span class="muted">${escapeHtml(m.city)}</span>
+          <div class="muted">Alan: ${escapeHtml(m.field)} · Kayıt: ${escapeHtml(m.date)}</div>
+          <div class="btn-group">
+            <button class="btn btn-sm btn-blue" onclick="toggleVerify(${m.id})">${m.verified ? "Onayı Kaldır" : "Üyeyi Onayla"}</button>
+            <button class="btn btn-sm btn-danger" onclick="removeMember(${m.id})">Üyeyi Sil</button>
+          </div>
+        </div>
+      `).join("") : `<p class="muted">Kayıtlı üye bulunmuyor.</p>`;
+
+      document.getElementById("adminRequestsBox").innerHTML = reqs.length ? reqs.map(r => `
+        <div class="list-card">
+          <span class="tag t-cat">${escapeHtml(r.cat)}</span>
+          <span class="tag t-open">${escapeHtml(r.status)}</span>
+          <strong>${escapeHtml(r.id)} · ${escapeHtml(r.service)}</strong> — Tahmini ${Number(r.estimate).toLocaleString("tr-TR")} ₺
+          <div class="muted">Müşteri: ${escapeHtml(r.name)} (${escapeHtml(r.phone)}) · Bölge: ${escapeHtml(r.location)} · Teklif: ${r.offers.length}</div>
+          <div class="btn-group">
+            <button class="btn btn-sm btn-outline" onclick="changeReqStatus('${escapeHtml(r.id)}', 'Onaylandı')">Onaylandı Yap</button>
+            <button class="btn btn-sm btn-outline" onclick="changeReqStatus('${escapeHtml(r.id)}', 'Tamamlandı')">Tamamlandı Yap</button>
+            <button class="btn btn-sm btn-danger" onclick="removeRequest('${escapeHtml(r.id)}')">Talebi Sil</button>
+          </div>
+        </div>
+      `).join("") : `<p class="muted">Kayıtlı talep bulunmuyor.</p>`;
+    }
+
+    function loadSampleRecords() {
+      const sampleMembers = [
+        { id: 201, name: "Merve Aydın", phone: "0532 555 11 22", role: "Uzman / Usta (Hizmet Veren)", field: "Ev & Ofis Temizliği", city: "Balıkesir", pass: "1234", verified: true, date: new Date().toLocaleString("tr-TR") },
+        { id: 202, name: "Emre Şahin", phone: "0544 666 33 44", role: "Uzman / Usta (Hizmet Veren)", field: "Evden Eve Nakliyat", city: "Balıkesir", pass: "1234", verified: false, date: new Date().toLocaleString("tr-TR") },
+        { id: 203, name: "Selin Korkmaz", phone: "0506 777 88 99", role: "Müşteri (Hizmet Alan)", field: "Özel Ders & Etkinlik", city: "Balıkesir", pass: "1234", verified: true, date: new Date().toLocaleString("tr-TR") }
+      ];
+
+      const sampleReqs = [
+        {
+          id: "TALEP-301",
+          cat: "Nakliyat & Taşıma",
+          service: "Evden Eve Nakliyat",
+          unit: "Oda",
+          qty: 3,
+          estimate: 13500,
+          location: "Balıkesir / Altıeylül",
+          name: "Selin Korkmaz",
+          phone: "0506 777 88 99",
+          details: "Asansörlü bina, paketleme dahil teklif rica ediyorum.",
+          status: "Teklif Bekleniyor",
+          date: new Date().toLocaleString("tr-TR"),
+          offers: []
+        },
+        {
+          id: "TALEP-302",
+          cat: "Tamir & Usta İşleri",
+          service: "Klima Montaj & Bakım",
+          unit: "Cihaz",
+          qty: 2,
+          estimate: 3500,
+          location: "Balıkesir / Karesi",
+          name: "Murat Çelik",
+          phone: "0535 888 12 34",
+          details: "2 adet klima bakım ve yer değişikliği.",
+          status: "Teklif Bekleniyor",
+          date: new Date().toLocaleString("tr-TR"),
+          offers: []
+        }
+      ];
+
+      saveArr(STORE.members, sampleMembers);
+      saveArr(STORE.requests, sampleReqs);
+      renderEverything();
+      alert("Örnek üyeler ve farklı kategorilerden talepler yüklendi.");
+    }
+
+    initCatalog();
+    updateUserHeader();
+    renderEverything();
+  </script>
 </body>
 </html>
